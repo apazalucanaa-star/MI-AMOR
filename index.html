@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Un lugar especial donde cada palabra es un abrazo, cada imagen un recuerdo eterno. Para ti, mi amor." />
+  <meta name="theme-color" content="#FFB6C1" />
+  <title>Para Ti, Mi Amor 💕</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Dancing+Script:wght@400;500;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ── Canvas de partículas flotantes ─────────────────── -->
+  <canvas id="particles-canvas" aria-hidden="true"></canvas>
+
+  <!-- ── Barra de Navegación ────────────────────────────── -->
+  <nav id="main-nav" role="navigation" aria-label="Navegación principal">
+    <a href="#hero" class="nav-brand" aria-label="Inicio">
+      <span class="brand-heart" aria-hidden="true">♥</span>
+      Para Ti
+    </a>
+
+    <ul class="nav-links" role="list">
+      <li><a href="#mensajes" id="nav-mensajes">Mensajes</a></li>
+      <li><a href="#poemas"   id="nav-poemas">Poemas</a></li>
+      <li><a href="#galeria"  id="nav-galeria">Galería</a></li>
+    </ul>
+
+    <div class="nav-controls">
+      <button id="theme-toggle" aria-label="Cambiar modo claro/oscuro" title="Cambiar tema">
+        <span id="theme-icon">🌙</span>
+      </button>
+      <button id="open-editor-btn" aria-label="Abrir editor de contenido">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+          <path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/>
+          <path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/>
+        </svg>
+        Editar
+      </button>
+    </div>
+  </nav>
+
+  <!-- ══════════════════════════════════════════════════════ -->
+  <!--   HERO — PORTADA                                       -->
+  <!-- ══════════════════════════════════════════════════════ -->
+  <section id="hero" aria-label="Portada">
+    <div class="hero-decoration" id="hero-decoration" aria-hidden="true"></div>
+
+    <span class="hero-subtitle-label">✦ Una historia de amor ✦</span>
+
+    <h1 class="hero-title">
+      Para ti,
+      <span class="title-accent" id="hero-title-accent">mi amor</span>
+    </h1>
+
+    <div class="hero-separator" aria-hidden="true">
+      <hr /><span>💛</span><hr />
+    </div>
+
+    <p class="hero-description" id="hero-description">
+      Cada palabra aquí guardada es un suspiro tuyo<br />que yo aprendí de memoria.
+    </p>
+
+    <div class="hero-cta">
+      <a href="#mensajes" class="btn-primary" id="hero-cta-mensajes">
+        💌 Ver mensajes
+      </a>
+      <a href="#galeria" class="btn-secondary" id="hero-cta-galeria">
+        📷 Nuestra galería
+      </a>
+    </div>
+
+    <div class="hero-scroll-hint" aria-hidden="true">
+      <span>Desliza</span>
+      <div class="scroll-arrow"></div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════ -->
+  <!--   SECCIÓN MENSAJES                                     -->
+  <!-- ══════════════════════════════════════════════════════ -->
+  <section id="mensajes" class="section" aria-label="Mensajes románticos">
+    <div class="section-inner">
+      <header class="section-header">
+        <span class="section-eyebrow">Con el corazón</span>
+        <h2 class="section-title">Mensajes para recordar</h2>
+        <div class="section-divider" aria-hidden="true">
+          <hr /><span class="divider-icon">🌸</span><hr />
+        </div>
+      </header>
+
+      <!-- Contenedor dinámico -->
+      <div id="mensajes-container" class="mensajes-grid" role="list" aria-live="polite" aria-busy="true">
+        <div class="loading-state" aria-label="Cargando mensajes">
+          <div class="loading-spinner" role="progressbar"></div>
+          <p>Cargando mensajes...</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════ -->
+  <!--   SECCIÓN POEMAS                                       -->
+  <!-- ══════════════════════════════════════════════════════ -->
+  <section id="poemas" class="section" aria-label="Poemas">
+    <div class="section-inner">
+      <header class="section-header">
+        <span class="section-eyebrow">Del alma</span>
+        <h2 class="section-title">Versos para ti</h2>
+        <div class="section-divider" aria-hidden="true">
+          <hr /><span class="divider-icon">🌹</span><hr />
+        </div>
+      </header>
+
+      <div id="poemas-container" class="poemas-grid" role="list" aria-live="polite" aria-busy="true">
+        <div class="loading-state" aria-label="Cargando poemas">
+          <div class="loading-spinner" role="progressbar"></div>
+          <p>Cargando poemas...</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════ -->
+  <!--   SECCIÓN GALERÍA                                      -->
+  <!-- ══════════════════════════════════════════════════════ -->
+  <section id="galeria" class="section" aria-label="Galería de fotos">
+    <div class="section-inner">
+      <header class="section-header">
+        <span class="section-eyebrow">Nuestros momentos</span>
+        <h2 class="section-title">Recuerdos eternos</h2>
+        <div class="section-divider" aria-hidden="true">
+          <hr /><span class="divider-icon">✨</span><hr />
+        </div>
+      </header>
+
+      <div id="galeria-container" class="galeria-grid" role="list" aria-live="polite" aria-busy="true">
+        <div class="loading-state" aria-label="Cargando galería">
+          <div class="loading-spinner" role="progressbar"></div>
+          <p>Cargando galería...</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════ -->
+  <!--   FOOTER                                               -->
+  <!-- ══════════════════════════════════════════════════════ -->
+  <footer role="contentinfo">
+    <div class="footer-brand">Para Ti, Mi Amor ♥</div>
+    <p class="footer-text">Hecho con amor · Cada instante contigo es un regalo</p>
+  </footer>
+
+  <!-- ══════════════════════════════════════════════════════ -->
+  <!--   LIGHTBOX                                             -->
+  <!-- ══════════════════════════════════════════════════════ -->
+  <div id="lightbox" role="dialog" aria-modal="true" aria-label="Imagen ampliada">
+    <div class="lightbox-content">
+      <button class="lightbox-close" id="lightbox-close" aria-label="Cerrar imagen">✕</button>
+      <img src="" alt="" class="lightbox-img" id="lightbox-img" />
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════ -->
+  <!--   PANEL EDITOR                                         -->
+  <!-- ══════════════════════════════════════════════════════ -->
+  <aside id="editor-panel" role="complementary" aria-label="Panel de edición de contenido">
+    <header class="editor-header">
+      <h2 class="editor-title">✏️ Editor de contenido</h2>
+      <button class="editor-close" id="editor-close" aria-label="Cerrar editor">✕</button>
+    </header>
+
+    <!-- Pestañas -->
+    <div class="editor-tabs" role="tablist">
+      <button class="editor-tab active" role="tab" data-tab="config"    aria-selected="true"  id="tab-config">⚙ Config</button>
+      <button class="editor-tab"        role="tab" data-tab="mensajes"  aria-selected="false" id="tab-mensajes">💌 Mensajes</button>
+      <button class="editor-tab"        role="tab" data-tab="poemas"    aria-selected="false" id="tab-poemas">📜 Poemas</button>
+      <button class="editor-tab"        role="tab" data-tab="galeria"   aria-selected="false" id="tab-galeria">🖼 Galería</button>
+    </div>
+
+    <div class="editor-body">
+
+      <!-- ── Pestaña: Configuración ─────────────────────── -->
+      <div class="editor-section active" id="section-config" role="tabpanel" aria-labelledby="tab-config">
+        <div class="config-box">
+          <p class="config-box-title">Estado de conexión</p>
+          <p style="font-size:0.85rem; color: var(--text-secondary);">
+            <span class="status-dot disconnected" id="connection-dot"></span>
+            <span id="connection-status">Sin configurar</span>
+          </p>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="script-url-input">URL del Google Apps Script</label>
+          <input
+            type="url"
+            id="script-url-input"
+            class="form-input"
+            placeholder="https://script.google.com/macros/s/..."
+            autocomplete="off"
+          />
+        </div>
+
+        <div style="display:flex; gap:0.6rem; margin-top:0.8rem;">
+          <button class="btn-save" id="btn-save-config">Guardar URL</button>
+          <button class="btn-new" id="btn-test-connection" style="padding:0.72rem 0.85rem;">Probar</button>
+        </div>
+
+        <div class="config-box" style="margin-top:1.2rem;">
+          <p class="config-box-title">Personalizar portada</p>
+          <div class="form-group" style="margin-top:0.5rem;">
+            <label class="form-label" for="hero-title-input">Título de la portada</label>
+            <input type="text" id="hero-title-input" class="form-input" placeholder="mi amor" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="hero-desc-input">Descripción de la portada</label>
+            <textarea id="hero-desc-input" class="form-textarea" rows="3" placeholder="Tu mensaje de portada..."></textarea>
+          </div>
+          <button class="btn-save" id="btn-save-hero" style="margin-top:0.6rem; width:100%;">Actualizar portada</button>
+        </div>
+      </div>
+
+      <!-- ── Pestaña: Mensajes ───────────────────────────── -->
+      <div class="editor-section" id="section-mensajes" role="tabpanel" aria-labelledby="tab-mensajes">
+        <div id="mensajes-editor-list" class="editor-list"></div>
+
+        <button class="btn-new" id="btn-new-mensaje" style="width:100%; margin-bottom:1rem;">
+          + Nuevo mensaje
+        </button>
+
+        <div class="editor-form" id="mensaje-form" style="display:none;">
+          <input type="hidden" id="mensaje-id" />
+
+          <div class="form-group">
+            <label class="form-label" for="mensaje-titulo">Título</label>
+            <input type="text" id="mensaje-titulo" class="form-input" placeholder="Ej: Te amo porque..." />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="mensaje-contenido">Contenido</label>
+            <textarea id="mensaje-contenido" class="form-textarea" rows="5"
+              placeholder="Escribe tu mensaje con amor..."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="mensaje-orden">Orden (número)</label>
+            <input type="number" id="mensaje-orden" class="form-input" placeholder="1" min="1" />
+          </div>
+
+          <div class="form-group">
+            <div class="form-toggle-row">
+              <label class="form-label" for="mensaje-activo-toggle">Visible</label>
+              <label class="form-toggle">
+                <input type="checkbox" id="mensaje-activo-toggle" checked />
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="editor-form-actions">
+            <button class="btn-save"   id="btn-save-mensaje">Guardar</button>
+            <button class="btn-remove" id="btn-delete-mensaje" title="Eliminar">🗑</button>
+          </div>
+
+          <button class="btn-new" id="btn-cancel-mensaje" style="width:100%; margin-top:0.2rem;">
+            Cancelar
+          </button>
+        </div>
+      </div>
+
+      <!-- ── Pestaña: Poemas ────────────────────────────── -->
+      <div class="editor-section" id="section-poemas" role="tabpanel" aria-labelledby="tab-poemas">
+        <div id="poemas-editor-list" class="editor-list"></div>
+
+        <button class="btn-new" id="btn-new-poema" style="width:100%; margin-bottom:1rem;">
+          + Nuevo poema
+        </button>
+
+        <div class="editor-form" id="poema-form" style="display:none;">
+          <input type="hidden" id="poema-id" />
+
+          <div class="form-group">
+            <label class="form-label" for="poema-titulo">Título del poema</label>
+            <input type="text" id="poema-titulo" class="form-input" placeholder="Ej: A tu sonrisa" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="poema-contenido">Versos (usa Enter para cada verso)</label>
+            <textarea id="poema-contenido" class="form-textarea" rows="8"
+              placeholder="Escribe aquí los versos&#10;uno por línea..."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="poema-orden">Orden</label>
+            <input type="number" id="poema-orden" class="form-input" placeholder="1" min="1" />
+          </div>
+
+          <div class="form-group">
+            <div class="form-toggle-row">
+              <label class="form-label" for="poema-activo-toggle">Visible</label>
+              <label class="form-toggle">
+                <input type="checkbox" id="poema-activo-toggle" checked />
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="editor-form-actions">
+            <button class="btn-save"   id="btn-save-poema">Guardar</button>
+            <button class="btn-remove" id="btn-delete-poema" title="Eliminar">🗑</button>
+          </div>
+
+          <button class="btn-new" id="btn-cancel-poema" style="width:100%; margin-top:0.2rem;">
+            Cancelar
+          </button>
+        </div>
+      </div>
+
+      <!-- ── Pestaña: Galería ───────────────────────────── -->
+      <div class="editor-section" id="section-galeria" role="tabpanel" aria-labelledby="tab-galeria">
+        <div id="galeria-editor-list" class="editor-list"></div>
+
+        <button class="btn-new" id="btn-new-galeria" style="width:100%; margin-bottom:1rem;">
+          + Nueva foto
+        </button>
+
+        <div class="editor-form" id="galeria-form" style="display:none;">
+          <input type="hidden" id="galeria-id" />
+
+          <div class="form-group">
+            <label class="form-label" for="galeria-titulo">Título / Descripción</label>
+            <input type="text" id="galeria-titulo" class="form-input" placeholder="Ej: En el parque" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="galeria-imagen-url">URL de la imagen</label>
+            <input type="url" id="galeria-imagen-url" class="form-input"
+              placeholder="https://... (Google Drive, Imgur, etc.)" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="galeria-fecha">Fecha del recuerdo</label>
+            <input type="date" id="galeria-fecha" class="form-input" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="galeria-orden">Orden</label>
+            <input type="number" id="galeria-orden" class="form-input" placeholder="1" min="1" />
+          </div>
+
+          <div class="form-group">
+            <div class="form-toggle-row">
+              <label class="form-label" for="galeria-activo-toggle">Visible</label>
+              <label class="form-toggle">
+                <input type="checkbox" id="galeria-activo-toggle" checked />
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="editor-form-actions">
+            <button class="btn-save"   id="btn-save-galeria">Guardar</button>
+            <button class="btn-remove" id="btn-delete-galeria" title="Eliminar">🗑</button>
+          </div>
+
+          <button class="btn-new" id="btn-cancel-galeria" style="width:100%; margin-top:0.2rem;">
+            Cancelar
+          </button>
+        </div>
+      </div>
+
+    </div><!-- /editor-body -->
+  </aside>
+
+  <!-- ── Toast container ─────────────────────────────────── -->
+  <div id="toast-container" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- ── Scripts ─────────────────────────────────────────── -->
+  <script src="app.js"></script>
+</body>
+</html>
